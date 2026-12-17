@@ -167,6 +167,48 @@
       padding: 2px 0 2px 12px;
     }
 
+    /* Reference meanings block for Part 3 */
+    .meanings-box {
+      background: var(--paper-alt);
+      border: 1.5px solid rgba(57, 48, 39, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .meanings-box h3 {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      background: var(--columbia);
+      display: inline-block;
+      padding: 3px 10px;
+      border: 1.5px solid var(--van-dyke);
+      border-radius: 8px;
+    }
+
+    .meanings-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .meaning-row {
+      font-size: clamp(0.86rem, 2.2vw, 0.95rem);
+      padding: 6px 10px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(57, 48, 39, 0.2);
+      border-radius: 10px;
+    }
+
+    .meaning-letter {
+      font-weight: 800;
+      display: inline-block;
+      min-width: 24px;
+      color: var(--van-dyke);
+    }
+
     /* Part 1 & 5 Sentence rows */
     .sentence-item {
       display: flex;
@@ -325,10 +367,16 @@
       min-width: 95px;
     }
 
-    .retro-select.wide {
+    .retro-select.medium {
       min-width: 240px;
       width: 100%;
       max-width: 420px;
+    }
+
+    .retro-select.wide {
+      min-width: 240px;
+      width: 100%;
+      max-width: 480px;
     }
 
     .retro-select:focus {
@@ -516,7 +564,6 @@
        RESPONSIVE BREAKPOINTS
        ========================================================= */
 
-    /* Tablet adjustments */
     @media (max-width: 820px) {
       .top-bar::before {
         right: 60px;
@@ -530,14 +577,14 @@
       }
     }
 
-    /* Mobile & small tablet: stack tables into cards */
     @media (max-width: 720px) {
       :root {
         --shadow: 4px 4px 0px #393027;
         --shadow-sm: 2px 2px 0px #393027;
       }
 
-      .top-bar {
+      .top-bar,
+      .task-card {
         border-radius: 16px;
       }
 
@@ -546,18 +593,12 @@
         opacity: 0.35;
       }
 
-      .task-card {
-        border-radius: 16px;
-      }
-
-      /* Prevent iOS Safari auto-zoom on focus */
       .inline-input,
       .retro-select,
       .def-textarea {
         font-size: 16px;
       }
 
-      /* Stacked table rows */
       .vocab-table {
         border: none;
         border-radius: 0;
@@ -614,18 +655,14 @@
       }
 
       .retro-select.compact,
+      .retro-select.medium,
       .retro-select.wide {
         width: 100%;
         min-width: 0;
         max-width: 100%;
       }
-
-      .action-row {
-        gap: 10px;
-      }
     }
 
-    /* Phone screens: stack sentence items and full-width buttons */
     @media (max-width: 560px) {
       body {
         padding: 10px 8px 48px;
@@ -731,7 +768,13 @@
     <div class="task-header">
       <h2 class="task-title">Part 3. Phrases</h2>
     </div>
-    <p class="task-instruction">Match phrases from the unit (1–7) with the meanings (a–g). Select the correct letter for each phrase.</p>
+    <p class="task-instruction">Match phrases from the unit (1–7) with the meanings (a–g). Read the meanings below and select the correct letter for each phrase.</p>
+
+    <div class="meanings-box">
+      <h3>Meanings (a–g)</h3>
+      <div class="meanings-list" id="part3-meanings-list"></div>
+    </div>
+
     <div class="table-wrap">
       <table class="vocab-table">
         <thead>
@@ -744,6 +787,7 @@
         <tbody id="part3-body"></tbody>
       </table>
     </div>
+
     <div class="action-row">
       <button type="button" class="submit-btn" onclick="checkPart3()">Submit Answers</button>
       <button type="button" class="reset-btn" onclick="resetPart3()">Reset</button>
@@ -930,24 +974,26 @@
     }
   ];
 
+  // Part 3: Phrase items WITHOUT inline definitions so matching is genuine
   const part3Phrases = [
-    { id: 1, text: "1 Not quite <span class='bold-word'>let off steam</span> yet — he still needs to calm down." },
-    { id: 2, text: "2 If you've got your wires crossed, you are confused because each person is talking about something different. <span class='bold-word'>Clear the air</span>." },
-    { id: 3, text: "3 <span class='bold-word'>Go round in circles</span> — make no progress and return to the same problem." },
-    { id: 4, text: "4 <span class='bold-word'>Twist someone's words</span> — deliberately misrepresent what they said." },
-    { id: 5, text: "5 <span class='bold-word'>Not the end of the world</span> — not as bad as someone thinks." },
-    { id: 6, text: "6 <span class='bold-word'>Blow a fuse</span> — suddenly become extremely angry." },
-    { id: 7, text: "7 <span class='bold-word'>Stroke a person's ego</span> — praise someone to increase their self-worth." }
+    { id: 1, text: "1 Not quite <span class='bold-word'>let off steam</span> yet" },
+    { id: 2, text: "2 <span class='bold-word'>Clear the air</span>" },
+    { id: 3, text: "3 <span class='bold-word'>Go round in circles</span>" },
+    { id: 4, text: "4 <span class='bold-word'>Twist someone's words</span>" },
+    { id: 5, text: "5 <span class='bold-word'>Not the end of the world</span>" },
+    { id: 6, text: "6 <span class='bold-word'>Blow a fuse</span>" },
+    { id: 7, text: "7 <span class='bold-word'>Stroke a person's ego</span>" }
   ];
 
+  // Full meanings a–g
   const part3Meanings = [
-    { letter: "a", text: "a — deliberately suggest someone meant something different from what they really meant to win an argument" },
-    { letter: "b", text: "b — do something extreme such as shouting or physical activity to get rid of anger and extreme emotions" },
-    { letter: "c", text: "c — become suddenly and extremely angry" },
-    { letter: "d", text: "d — have a conversation with someone to try and settle a disagreement between you" },
-    { letter: "e", text: "e — praise someone in a well-directed way to boost their sense of self-worth" },
-    { letter: "f", text: "f — do or discuss something without making progress and always coming back to the same problem" },
-    { letter: "g", text: "g — tell someone that a situation is not as bad as they think it is" }
+    { letter: "a", text: "deliberately suggest someone meant something different from what they really meant to win an argument" },
+    { letter: "b", text: "do something extreme such as shouting or physical activity to get rid of anger and extreme emotions" },
+    { letter: "c", text: "become suddenly and extremely angry" },
+    { letter: "d", text: "have a conversation with someone to try and settle a disagreement between you" },
+    { letter: "e", text: "praise someone in a well-directed way to boost their sense of self-worth" },
+    { letter: "f", text: "do or discuss something without making progress and always coming back to the same problem" },
+    { letter: "g", text: "tell someone that a situation is not as bad as they think it is" }
   ];
 
   const part3Answers = {
@@ -1087,17 +1133,27 @@
       </tr>
     `).join("");
 
-    // Part 3
+    // Part 3 — render visible meanings block
+    const p3MeaningsList = document.getElementById("part3-meanings-list");
+    p3MeaningsList.innerHTML = part3Meanings.map(m => `
+      <div class="meaning-row">
+        <span class="meaning-letter">${m.letter})</span> ${m.text}
+      </div>
+    `).join("");
+
+    // Part 3 — render matching table
     const p3 = document.getElementById("part3-body");
     p3.innerHTML = part3Phrases.map((item) => {
-      const options = part3Meanings.map(m => `<option value="${m.letter}">${m.letter}</option>`).join("");
+      const options = part3Meanings
+        .map(m => `<option value="${m.letter}">${m.letter} — ${m.text.slice(0, 42)}...</option>`)
+        .join("");
       return `
         <tr id="p3-row-${item.id}">
           <td class="num-cell">#${item.id}</td>
           <td data-label="Phrase">${item.text}</td>
           <td data-label="Meaning (a–g)">
-            <select class="retro-select compact" id="p3-sel-${item.id}">
-              <option value="">--</option>
+            <select class="retro-select medium" id="p3-sel-${item.id}">
+              <option value="">-- Select letter --</option>
               ${options}
             </select>
             <span class="feedback-inline" id="p3-fb-${item.id}" style="display:none;"></span>
