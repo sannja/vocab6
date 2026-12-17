@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocabulary Test — Conflict and Resolution</title>
+  <style>
+    :root {
+      --van-dyke: #393027;
+      --columbia: #B6CFE4;
+      --olivine: #9BAD50;
+      --paper: #FAF7F0;
+      --paper-alt: #F2EDE2;
+      --error: #C84B31;
+      --error-bg: #F9E2DC;
+      --success-bg: #E9F1D5;
+      --border: 2px solid #393027;
+      --shadow: 6px 6px 0px #393027;
+      --shadow-sm: 3px 3px 0px #393027;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--columbia);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(155, 173, 80, 0.35) 0%, transparent 25%),
+        radial-gradient(circle at 85% 80%, rgba(57, 48, 39, 0.08) 0%, transparent 30%);
+      color: var(--van-dyke);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Mid-Century Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-bar::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: 140px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--columbia);
+      border: 2px solid var(--van-dyke);
+      z-index: 0;
+      opacity: 0.7;
+    }
+
+    .top-bar::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      right: 260px;
+      width: 48px;
+      height: 48px;
+      background: var(--olivine);
+      border: 2px solid var(--van-dyke);
+      transform: rotate(25deg);
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    .title-block {
+      position: relative;
+      z-index: 1;
+    }
+
+    .title-block h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      display: inline-block;
+      background: var(--olivine);
+      padding: 4px 14px;
+      border: 2px solid var(--van-dyke);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 10px;
+    }
+
+    .title-block p {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--van-dyke);
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    /* Task Cards */
+    .task-card {
+      background: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .task-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .task-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: var(--olivine);
+      color: var(--van-dyke);
+      padding: 6px 16px;
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      display: inline-block;
+    }
+
+    .task-instruction {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--columbia);
+      padding: 2px 0 2px 12px;
+    }
+
+    /* Part 1 & 5 Sentence rows */
+    .sentence-item {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      background: var(--paper-alt);
+      border: 1.5px solid rgba(57, 48, 39, 0.22);
+      border-radius: 12px;
+      font-size: 0.98rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .inline-input {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--van-dyke);
+      background: #FFFFFF;
+      border: 2px solid var(--van-dyke);
+      border-radius: 8px;
+      padding: 4px 10px;
+      min-width: 140px;
+      outline: none;
+      transition: box-shadow 0.15s, background 0.2s;
+    }
+
+    .inline-input:focus {
+      background: #FFFDF5;
+      box-shadow: 0 0 0 3px var(--olivine);
+    }
+
+    .inline-input.short {
+      min-width: 90px;
+      width: 110px;
+      text-align: center;
+    }
+
+    .inline-input.correct {
+      background: var(--success-bg);
+      border-color: #3E5C1E;
+    }
+
+    .inline-input.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-inline {
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .feedback-inline.ok {
+      background: var(--success-bg);
+      color: #2D4514;
+    }
+
+    .feedback-inline.err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Tables for Part 2, 3, 4 */
+    .vocab-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #FFFFFF;
+    }
+
+    .vocab-table th {
+      background: var(--columbia);
+      color: var(--van-dyke);
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: var(--border);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .vocab-table td {
+      padding: 12px 16px;
+      border-bottom: 1.5px solid rgba(57, 48, 39, 0.18);
+      vertical-align: middle;
+      font-size: 0.96rem;
+    }
+
+    .vocab-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .vocab-table tr:nth-child(even) td {
+      background: var(--paper-alt);
+    }
+
+    .num-cell {
+      font-weight: 800;
+      width: 48px;
+      text-align: center;
+    }
+
+    .bold-word {
+      font-weight: 800;
+      color: var(--van-dyke);
+      background: rgba(182, 207, 228, 0.55);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    /* Select styling */
+    .retro-select {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--van-dyke);
+      background: #FFFFFF;
+      border: 2px solid var(--van-dyke);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      outline: none;
+      min-width: 90px;
+    }
+
+    .retro-select:focus {
+      box-shadow: 0 0 0 3px var(--olivine);
+    }
+
+    .retro-select.correct {
+      background: var(--success-bg);
+      border-color: #3E5C1E;
+    }
+
+    .retro-select.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Part 6 Definition boxes */
+    .def-item {
+      background: var(--paper-alt);
+      border: 1.5px solid rgba(57, 48, 39, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .def-term {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      background: var(--columbia);
+      padding: 3px 12px;
+      border: 1.5px solid var(--van-dyke);
+      border-radius: 8px;
+    }
+
+    .def-row {
+      margin-bottom: 10px;
+    }
+
+    .def-row label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .def-textarea {
+      width: 100%;
+      min-height: 54px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--van-dyke);
+      background: #FFFFFF;
+      border: 2px solid var(--van-dyke);
+      border-radius: 10px;
+      padding: 8px 12px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .def-textarea:focus {
+      box-shadow: 0 0 0 3px var(--olivine);
+    }
+
+    .def-textarea.correct {
+      background: var(--success-bg);
+      border-color: #3E5C1E;
+    }
+
+    .def-textarea.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .model-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border-left: 4px solid var(--olivine);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    /* Submit Button & Status */
+    .action-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .submit-btn {
+      background: var(--olivine);
+      color: var(--van-dyke);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 24px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .submit-btn:hover {
+      background: #8ca143;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--van-dyke);
+    }
+
+    .submit-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px var(--van-dyke);
+    }
+
+    .reset-btn {
+      background: var(--paper-alt);
+      color: var(--van-dyke);
+      border: 2px solid var(--van-dyke);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .reset-btn:hover {
+      background: var(--columbia);
+    }
+
+    .score-badge {
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--van-dyke);
+      background: var(--columbia);
+    }
+
+    /* Footer — plain typographic signature, not a button */
+    .app-footer {
+      text-align: center;
+      margin-top: 56px;
+      padding: 28px 16px 12px;
+      border-top: 2px dashed rgba(57, 48, 39, 0.35);
+      color: var(--van-dyke);
+    }
+
+    .app-footer .motto {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+      display: block;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      color: var(--van-dyke);
+    }
+
+    .app-footer .signature {
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-style: italic;
+      opacity: 0.85;
+      display: block;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 640px) {
+      .top-bar {
+        padding: 18px;
+      }
+      .title-block h1 {
+        font-size: 1.45rem;
+      }
+      .task-card {
+        padding: 18px;
+      }
+      .vocab-table th, .vocab-table td {
+        padding: 8px 10px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="top-bar">
+    <div class="title-block">
+      <h1>Vocabulary Test</h1>
+      <p>Module: Conflict and Resolution · Advanced Vocabulary</p>
+    </div>
+  </header>
+
+  <!-- PART 1: PREPOSITIONS -->
+  <section class="task-card" id="part1">
+    <div class="task-header">
+      <h2 class="task-title">Part 1. Prepositions</h2>
+    </div>
+    <p class="task-instruction">Complete the sentences with the correct preposition.</p>
+    <div id="part1-list"></div>
+    <div class="action-row">
+      <button type="button" class="submit-btn" onclick="checkPart1()">Submit Answers</button>
+      <button type="button" class="reset-btn" onclick="resetPart1()">Reset</button>
+      <span id="part1-score" class="score-badge" style="display:none;"></span>
+    </div>
+  </section>
+
+  <!-- PART 2: WORD FAMILIES -->
+  <section class="task-card" id="part2">
+    <div class="task-header">
+      <h2 class="task-title">Part 2. Word families</h2>
+    </div>
+    <p class="task-instruction">Complete the expressions on the right with the correct form of the word in bold.</p>
+    <table class="vocab-table">
+      <thead>
+        <tr>
+          <th style="width: 48px;">#</th>
+          <th>Base expression</th>
+          <th>Target expression</th>
+        </tr>
+      </thead>
+      <tbody id="part2-body"></tbody>
+    </table>
+    <div class="action-row">
+      <button type="button" class="submit-btn" onclick="checkPart2()">Submit Answers</button>
+      <button type="button" class="reset-btn" onclick="resetPart2()">Reset</button>
+      <span id="part2-score" class="score-badge" style="display:none;"></span>
+    </div>
+  </section>
+
+  <!-- PART 3: PHRASES MATCHING -->
+  <section class="task-card" id="part3">
+    <div class="task-header">
+      <h2 class="task-title">Part 3. Phrases</h2>
+    </div>
+    <p class="task-instruction">Match phrases from the unit (1–7) with the meanings (a–g). Select the correct letter for each phrase.</p>
+    <table class="vocab-table">
+      <thead>
+        <tr>
+          <th style="width: 55px;">#</th>
+          <th>Phrase</th>
+          <th>Meaning (a–g)</th>
+        </tr>
+      </thead>
+      <tbody id="part3-body"></tbody>
+    </table>
+    <div class="action-row">
+      <button type="button" class="submit-btn" onclick="checkPart3()">Submit Answers</button>
+      <button type="button" class="reset-btn" onclick="resetPart3()">Reset</button>
+      <span id="part3-score" class="score-badge" style="display:none;"></span>
+    </div>
+  </section>
+
+  <!-- PART 4: COLLOCATIONS -->
+  <section class="task-card" id="part4">
+    <div class="task-header">
+      <h2 class="task-title">Part 4. Collocations</h2>
+    </div>
+    <p class="task-instruction">Match the two halves of the collocations (1–9 with a–i).</p>
+    <table class="vocab-table">
+      <thead>
+        <tr>
+          <th style="width: 55px;">#</th>
+          <th>Verb / Base</th>
+          <th>Matching Half (a–i)</th>
+        </tr>
+      </thead>
+      <tbody id="part4-body"></tbody>
+    </table>
+    <div class="action-row">
+      <button type="button" class="submit-btn" onclick="checkPart4()">Submit Answers</button>
+      <button type="button" class="reset-btn" onclick="resetPart4()">Reset</button>
+      <span id="part4-score" class="score-badge" style="display:none;"></span>
+    </div>
+  </section>
+
+  <!-- PART 5: COMPLETE WITH WORD "GROUND" -->
+  <section class="task-card" id="part5">
+    <div class="task-header">
+      <h2 class="task-title">Part 5. Expressions with "ground"</h2>
+    </div>
+    <p class="task-instruction">Complete the sentences with an expression using the word <span class="bold-word">ground</span> (e.g., gain ground, lose ground, give ground).</p>
+    <div id="part5-list"></div>
+    <div class="action-row">
+      <button type="button" class="submit-btn" onclick="checkPart5()">Submit Answers</button>
+      <button type="button" class="reset-btn" onclick="resetPart5()">Reset</button>
+      <span id="part5-score" class="score-badge" style="display:none;"></span>
+    </div>
+  </section>
+
+  <!-- PART 6: DEFINITIONS & SENTENCES (from attached Wordlist photo) -->
+  <section class="task-card" id="part6">
+    <div class="task-header">
+      <h2 class="task-title">Part 6. Definition</h2>
+    </div>
+    <p class="task-instruction">Give definitions to the words and phrases below and make up sentences with them.</p>
+    <div id="part6-list"></div>
+    <div class="action-row">
+      <button type="button" class="submit-btn" onclick="checkPart6()">Submit Answers</button>
+      <button type="button" class="reset-btn" onclick="resetPart6()">Reset</button>
+      <span id="part6-score" class="score-badge" style="display:none;"></span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <span class="motto">dream big, work hard, stay focused ᵕ̈</span>
+    <span class="signature">made by sasha with love♡ ︎</span>
+  </footer>
+</div>
+
+<script>
+  /* =========================================================
+     DATA DEFINITIONS
+     ========================================================= */
+
+  const part1Data = [
+    {
+      before: "1 If you have a grip",
+      after: "something, you are holding it firmly in your hand or able to control a situation.",
+      answers: ["on"]
+    },
+    {
+      before: "2 He took offence",
+      after: "my refusal to help him with the project.",
+      answers: ["at"]
+    },
+    {
+      before: "3 Jeremy was deeply offended",
+      after: "the rumours spread about him.",
+      answers: ["by"]
+    },
+    {
+      before: "4 The police are joining forces",
+      after: "local businesses to fight crime.",
+      answers: ["with"]
+    },
+    {
+      before: "5 They've been bombarding us",
+      after: "requests for support all morning.",
+      answers: ["with"]
+    },
+    {
+      before: "6 The two companies have been engaged",
+      after: "a fierce battle for market share.",
+      answers: ["in"]
+    },
+    {
+      before: "7 The article was very hostile",
+      after: "us when we arrived at the meeting.",
+      answers: ["to", "towards"]
+    },
+    {
+      before: "8 The two neighbours are still in dispute",
+      after: "the ownership of the tree.",
+      answers: ["over"]
+    },
+    {
+      before: "9 Bullying and harassment will not be tolerated; we must remain tolerant",
+      after: "disrespect.",
+      answers: ["of"]
+    },
+    {
+      before: "10 In one's quest",
+      after: "one's own personal style, people often run the risk of rejection.",
+      answers: ["for"]
+    },
+    {
+      before: "11 Many teenagers are afraid to stand out",
+      after: "the crowd.",
+      answers: ["from"]
+    },
+    {
+      before: "12 The court ruling applies only to England and Wales, not",
+      after: "Scotland or Northern Ireland.",
+      answers: ["to"]
+    }
+  ];
+
+  const part2Data = [
+    {
+      left: "1. <span class='bold-word'>aggression</span> — hostile or violent behaviour",
+      rightBefore: "He was scared by his",
+      rightAfter: "and threatening behaviour.",
+      answers: ["aggressive"]
+    },
+    {
+      left: "2. <span class='bold-word'>annoyance</span> — the feeling of being slightly angry",
+      rightBefore: "She had an",
+      rightAfter: "expression on her face.",
+      answers: ["annoyed"]
+    },
+    {
+      left: "3. <span class='bold-word'>complexity</span> — the state of being complicated",
+      rightBefore: "The situation was much more",
+      rightAfter: "than we had thought.",
+      answers: ["complex"]
+    },
+    {
+      left: "4. <span class='bold-word'>continuation</span> — carrying on with something",
+      rightBefore: "The orchestra",
+      rightAfter: "playing even after fighting broke out.",
+      answers: ["continued"]
+    },
+    {
+      left: "5. <span class='bold-word'>legitimate</span> — allowed by law",
+      rightBefore: "Foreign observers questioned the",
+      rightAfter: "of the election result.",
+      answers: ["legitimacy"]
+    },
+    {
+      left: "6. <span class='bold-word'>notable</span> — very significant or interesting",
+      rightBefore: "The school has maintained a",
+      rightAfter: "high standard of academic achievement.",
+      answers: ["notably"]
+    },
+    {
+      left: "7. <span class='bold-word'>violation</span> — an action that breaks a law or rule",
+      rightBefore: "Their proposed action would",
+      rightAfter: "international law.",
+      answers: ["violate"]
+    },
+    {
+      left: "8. <span class='bold-word'>escalate</span> — to become more extreme",
+      rightBefore: "These actions marked an",
+      rightAfter: "of the conflict.",
+      answers: ["escalation"]
+    }
+  ];
+
+  const part3Phrases = [
+    { id: 1, text: "1 Not quite <span class='bold-word'>let off steam</span> yet — he still needs to calm down." },
+    { id: 2, text: "2 If you've got your wires crossed, you are confused because each person is talking about something different. <span class='bold-word'>Clear the air</span>." },
+    { id: 3, text: "3 <span class='bold-word'>Go round in circles</span> — make no progress and return to the same problem." },
+    { id: 4, text: "4 <span class='bold-word'>Twist someone's words</span> — deliberately misrepresent what they said." },
+    { id: 5, text: "5 <span class='bold-word'>Not the end of the world</span> — not as bad as someone thinks." },
+    { id: 6, text: "6 <span class='bold-word'>Blow a fuse</span> — suddenly become extremely angry." },
+    { id: 7, text: "7 <span class='bold-word'>Stroke a person's ego</span> — praise someone to increase their self-worth." }
+  ];
+
+  const part3Meanings = [
+    { letter: "a", text: "a — deliberately suggest someone meant something different from what they really meant to win an argument" },
+    { letter: "b", text: "b — do something extreme such as shouting or physical activity to get rid of anger and extreme emotions" },
+    { letter: "c", text: "c — become suddenly and extremely angry" },
+    { letter: "d", text: "d — have a conversation with someone to try and settle a disagreement between you" },
+    { letter: "e", text: "e — praise someone in a well-directed way to boost their sense of self-worth" },
+    { letter: "f", text: "f — do or discuss something without making progress and always coming back to the same problem" },
+    { letter: "g", text: "g — tell someone that a situation is not as bad as they think it is" }
+  ];
+
+  const part3Answers = {
+    1: "b",
+    2: "d",
+    3: "f",
+    4: "a",
+    5: "g",
+    6: "c",
+    7: "e"
+  };
+
+  const part4Halves = [
+    { key: "a", text: "a) sanctions against another country" },
+    { key: "b", text: "b) control of the presidential palace" },
+    { key: "c", text: "c) heavy casualties in the battle" },
+    { key: "d", text: "d) forces against the common threat" },
+    { key: "e", text: "e) a coup / protests against the rent rises" },
+    { key: "f", text: "f) a settlement before the case got to court" },
+    { key: "g", text: "g) a copy / a person after a long search" },
+    { key: "h", text: "h) unnecessary formalities / sth" },
+    { key: "i", text: "i) the underlying problem / an error" }
+  ];
+
+  const part4Data = [
+    { num: 1, verb: "impose", answer: "a" },
+    { num: 2, verb: "seize", answer: "b" },
+    { num: 3, verb: "suffer", answer: "c" },
+    { num: 4, verb: "join", answer: "d" },
+    { num: 5, verb: "stage", answer: "e" },
+    { num: 6, verb: "reach", answer: "f" },
+    { num: 7, verb: "track down", answer: "g" },
+    { num: 8, verb: "dispense with", answer: "h" },
+    { num: 9, verb: "rectify", answer: "i" }
+  ];
+
+  const part5Data = [
+    {
+      before: "1 Scottish workers have been",
+      after: "on wages compared with their English counterparts.",
+      answers: ["losing ground"]
+    },
+    {
+      before: "2 They are",
+      after: "in the election and look likely to win 20 more seats.",
+      answers: ["gaining ground"]
+    },
+    {
+      before: "3 There was no point arguing with him as he was obviously not going to",
+      after: ".",
+      answers: ["give ground"]
+    },
+    {
+      before: "4 After a slow start, the new progressive candidate began to",
+      after: "in the polls and gained national attention.",
+      answers: ["gain ground"]
+    },
+    {
+      before: "5 Despite fierce criticism from the opposition, the minister refused to",
+      after: "on the proposed tax reforms.",
+      answers: ["give ground"]
+    }
+  ];
+
+  // Part 6 items taken strictly from the attached Wordlist photo
+  const part6Data = [
+    {
+      num: 1,
+      term: "blow a fuse",
+      defKeywords: ["angry", "anger", "furious", "temper", "rage", "explode", "lose", "sudden", "suddenly"],
+      sentenceRegex: /bl(e|o|u)\w*\s+(a\s+)?fuse/i,
+      modelDef: "To blow a fuse means to suddenly become extremely angry and lose your temper.",
+      modelSentence: "When he saw the scratch on his new car, he blew a fuse."
+    },
+    {
+      num: 2,
+      term: "stand out from the crowd",
+      defKeywords: ["different", "noticeable", "unique", "attention", "distinct", "special", "others", "group", "individual", "stand", "exceptional"],
+      sentenceRegex: /(stand|stood|standing|stands).*out.*(crowd)?|out from the crowd/i,
+      modelDef: "To stand out from the crowd means to be noticeably different from other people and attract attention or admiration.",
+      modelSentence: "Her bold personal style and confidence make her stand out from the crowd."
+    },
+    {
+      num: 3,
+      term: "the sweet-talk strategy",
+      defKeywords: ["persuade", "flattery", "flatter", "compliment", "nice", "pleasant", "kind", "charm", "manipulate", "words", "convince", "praise"],
+      sentenceRegex: /(sweet.?talk|strategy)/i,
+      modelDef: "The sweet-talk strategy is a method of persuading someone by using flattery, charm, and pleasant words rather than force.",
+      modelSentence: "Instead of arguing, he tried the sweet-talk strategy to convince his boss to give him a day off."
+    },
+    {
+      num: 4,
+      term: "an impartial chairperson",
+      defKeywords: ["neutral", "unbiased", "fair", "objective", "equal", "lead", "meeting", "debate", "judge", "unprejudiced", "unbiased"],
+      sentenceRegex: /(impartial|chairperson)/i,
+      modelDef: "An impartial chairperson is a neutral, unbiased, and fair person who leads a meeting or discussion without favouring any side.",
+      modelSentence: "To ensure a fair discussion, the committee appointed an impartial chairperson."
+    },
+    {
+      num: 5,
+      term: "eradicate the underlying problem",
+      defKeywords: ["remove", "destroy", "eliminate", "root", "cause", "basic", "fundamental", "problem", "issue", "get rid", "completely", "wipe"],
+      sentenceRegex: /(eradicat\w*|underlying.*problem)/i,
+      modelDef: "To eradicate the underlying problem means to completely eliminate the fundamental root cause of an issue rather than just its symptoms.",
+      modelSentence: "Punishing individuals is not enough; the government must eradicate the underlying problem."
+    }
+  ];
+
+  /* =========================================================
+     RENDERING FUNCTIONS
+     ========================================================= */
+
+  function renderAll() {
+    // Part 1
+    const p1 = document.getElementById("part1-list");
+    p1.innerHTML = part1Data.map((item, idx) => `
+      <div class="sentence-item" id="p1-row-${idx}">
+        <span>${item.before}</span>
+        <input type="text" class="inline-input short" id="p1-in-${idx}" placeholder="preposition" autocomplete="off">
+        <span>${item.after}</span>
+        <span class="feedback-inline" id="p1-fb-${idx}" style="display:none;"></span>
+      </div>
+    `).join("");
+
+    // Part 2
+    const p2 = document.getElementById("part2-body");
+    p2.innerHTML = part2Data.map((item, idx) => `
+      <tr id="p2-row-${idx}">
+        <td class="num-cell">${idx + 1}</td>
+        <td>${item.left}</td>
+        <td>
+          ${item.rightBefore}
+          <input type="text" class="inline-input" id="p2-in-${idx}" placeholder="word form" autocomplete="off">
+          ${item.rightAfter}
+          <span class="feedback-inline" id="p2-fb-${idx}" style="display:none;"></span>
+        </td>
+      </tr>
+    `).join("");
+
+    // Part 3
+    const p3 = document.getElementById("part3-body");
+    p3.innerHTML = part3Phrases.map((item) => {
+      const options = part3Meanings.map(m => `<option value="${m.letter}">${m.letter}</option>`).join("");
+      return `
+        <tr id="p3-row-${item.id}">
+          <td class="num-cell">${item.id}</td>
+          <td>${item.text}</td>
+          <td>
+            <select class="retro-select" id="p3-sel-${item.id}">
+              <option value="">--</option>
+              ${options}
+            </select>
+            <span class="feedback-inline" id="p3-fb-${item.id}" style="display:none;"></span>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    // Part 4
+    const p4 = document.getElementById("part4-body");
+    p4.innerHTML = part4Data.map((item) => {
+      const options = part4Halves.map(h => `<option value="${h.key}">${h.text}</option>`).join("");
+      return `
+        <tr id="p4-row-${item.num}">
+          <td class="num-cell">${item.num}</td>
+          <td><span class="bold-word">${item.verb}</span></td>
+          <td>
+            <select class="retro-select" id="p4-sel-${item.num}" style="min-width: 260px;">
+              <option value="">-- Select half --</option>
+              ${options}
+            </select>
+            <span class="feedback-inline" id="p4-fb-${item.num}" style="display:none;"></span>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    // Part 5
+    const p5 = document.getElementById("part5-list");
+    p5.innerHTML = part5Data.map((item, idx) => `
+      <div class="sentence-item" id="p5-row-${idx}">
+        <span>${item.before}</span>
+        <input type="text" class="inline-input" id="p5-in-${idx}" placeholder="expression with 'ground'" style="min-width: 190px;" autocomplete="off">
+        <span>${item.after}</span>
+        <span class="feedback-inline" id="p5-fb-${idx}" style="display:none;"></span>
+      </div>
+    `).join("");
+
+    // Part 6
+    const p6 = document.getElementById("part6-list");
+    p6.innerHTML = part6Data.map((item) => `
+      <div class="def-item" id="p6-item-${item.num}">
+        <div class="def-term">${item.num}) ${item.term}</div>
+        <div class="def-row">
+          <label for="p6-def-${item.num}">Definition:</label>
+          <textarea class="def-textarea" id="p6-def-${item.num}" placeholder="Write your definition here..."></textarea>
+        </div>
+        <div class="def-row">
+          <label for="p6-sent-${item.num}">Your sentence:</label>
+          <textarea class="def-textarea" id="p6-sent-${item.num}" placeholder="Make up a sentence using '${item.term}'..."></textarea>
+        </div>
+        <div class="feedback-inline" id="p6-fb-${item.num}" style="display:none; margin-bottom:6px;"></div>
+        <div class="model-box" id="p6-model-${item.num}">
+          <div><strong>Reference Definition:</strong> ${item.modelDef}</div>
+          <div style="margin-top:4px;"><strong>Example Sentence:</strong> ${item.modelSentence}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  /* =========================================================
+     HELPERS & NORMALIZATION
+     ========================================================= */
+
+  function cleanText(str) {
+    return str.trim().toLowerCase().replace(/[.,!?;:]+$/g, "").replace(/\s+/g, " ");
+  }
+
+  function matchesAny(val, answerArray) {
+    const cleaned = cleanText(val);
+    return answerArray.some(ans => cleanText(ans) === cleaned);
+  }
+
+  /* =========================================================
+     PART 1 LOGIC
+     ========================================================= */
+
+  function checkPart1() {
+    let score = 0;
+    part1Data.forEach((item, idx) => {
+      const input = document.getElementById(`p1-in-${idx}`);
+      const fb = document.getElementById(`p1-fb-${idx}`);
+      fb.style.display = "inline-block";
+
+      if (matchesAny(input.value, item.answers)) {
+        score++;
+        input.classList.remove("incorrect");
+        input.classList.add("correct");
+        fb.className = "feedback-inline ok";
+        fb.textContent = "✓ Correct";
+      } else {
+        input.classList.remove("correct");
+        input.classList.add("incorrect");
+        fb.className = "feedback-inline err";
+        fb.textContent = `✗ Correct: ${item.answers[0]}`;
+      }
+    });
+
+    const badge = document.getElementById("part1-score");
+    badge.style.display = "inline-block";
+    badge.textContent = `Score: ${score} / ${part1Data.length}`;
+  }
+
+  function resetPart1() {
+    part1Data.forEach((_, idx) => {
+      const input = document.getElementById(`p1-in-${idx}`);
+      const fb = document.getElementById(`p1-fb-${idx}`);
+      input.value = "";
+      input.classList.remove("correct", "incorrect");
+      fb.style.display = "none";
+    });
+    document.getElementById("part1-score").style.display = "none";
+  }
+
+  /* =========================================================
+     PART 2 LOGIC
+     ========================================================= */
+
+  function checkPart2() {
+    let score = 0;
+    part2Data.forEach((item, idx) => {
+      const input = document.getElementById(`p2-in-${idx}`);
+      const fb = document.getElementById(`p2-fb-${idx}`);
+      fb.style.display = "inline-block";
+
+      if (matchesAny(input.value, item.answers)) {
+        score++;
+        input.classList.remove("incorrect");
+        input.classList.add("correct");
+        fb.className = "feedback-inline ok";
+        fb.textContent = "✓";
+      } else {
+        input.classList.remove("correct");
+        input.classList.add("incorrect");
+        fb.className = "feedback-inline err";
+        fb.textContent = `✗ Correct: ${item.answers[0]}`;
+      }
+    });
+
+    const badge = document.getElementById("part2-score");
+    badge.style.display = "inline-block";
+    badge.textContent = `Score: ${score} / ${part2Data.length}`;
+  }
+
+  function resetPart2() {
+    part2Data.forEach((_, idx) => {
+      const input = document.getElementById(`p2-in-${idx}`);
+      const fb = document.getElementById(`p2-fb-${idx}`);
+      input.value = "";
+      input.classList.remove("correct", "incorrect");
+      fb.style.display = "none";
+    });
+    document.getElementById("part2-score").style.display = "none";
+  }
+
+  /* =========================================================
+     PART 3 LOGIC
+     ========================================================= */
+
+  function checkPart3() {
+    let score = 0;
+    part3Phrases.forEach(item => {
+      const sel = document.getElementById(`p3-sel-${item.id}`);
+      const fb = document.getElementById(`p3-fb-${item.id}`);
+      const correct = part3Answers[item.id];
+      fb.style.display = "inline-block";
+
+      if (cleanText(sel.value) === correct) {
+        score++;
+        sel.classList.remove("incorrect");
+        sel.classList.add("correct");
+        fb.className = "feedback-inline ok";
+        fb.textContent = "✓ Correct";
+      } else {
+        sel.classList.remove("correct");
+        sel.classList.add("incorrect");
+        fb.className = "feedback-inline err";
+        fb.textContent = `✗ Correct: ${correct}`;
+      }
+    });
+
+    const badge = document.getElementById("part3-score");
+    badge.style.display = "inline-block";
+    badge.textContent = `Score: ${score} / ${part3Phrases.length}`;
+  }
+
+  function resetPart3() {
+    part3Phrases.forEach(item => {
+      const sel = document.getElementById(`p3-sel-${item.id}`);
+      const fb = document.getElementById(`p3-fb-${item.id}`);
+      sel.value = "";
+      sel.classList.remove("correct", "incorrect");
+      fb.style.display = "none";
+    });
+    document.getElementById("part3-score").style.display = "none";
+  }
+
+  /* =========================================================
+     PART 4 LOGIC
+     ========================================================= */
+
+  function checkPart4() {
+    let score = 0;
+    part4Data.forEach(item => {
+      const sel = document.getElementById(`p4-sel-${item.num}`);
+      const fb = document.getElementById(`p4-fb-${item.num}`);
+      fb.style.display = "inline-block";
+
+      if (cleanText(sel.value) === item.answer) {
+        score++;
+        sel.classList.remove("incorrect");
+        sel.classList.add("correct");
+        fb.className = "feedback-inline ok";
+        fb.textContent = "✓ Correct";
+      } else {
+        sel.classList.remove("correct");
+        sel.classList.add("incorrect");
+        fb.className = "feedback-inline err";
+        fb.textContent = `✗ Correct: ${item.answer}`;
+      }
+    });
+
+    const badge = document.getElementById("part4-score");
+    badge.style.display = "inline-block";
+    badge.textContent = `Score: ${score} / ${part4Data.length}`;
+  }
+
+  function resetPart4() {
+    part4Data.forEach(item => {
+      const sel = document.getElementById(`p4-sel-${item.num}`);
+      const fb = document.getElementById(`p4-fb-${item.num}`);
+      sel.value = "";
+      sel.classList.remove("correct", "incorrect");
+      fb.style.display = "none";
+    });
+    document.getElementById("part4-score").style.display = "none";
+  }
+
+  /* =========================================================
+     PART 5 LOGIC
+     ========================================================= */
+
+  function checkPart5() {
+    let score = 0;
+    part5Data.forEach((item, idx) => {
+      const input = document.getElementById(`p5-in-${idx}`);
+      const fb = document.getElementById(`p5-fb-${idx}`);
+      fb.style.display = "inline-block";
+
+      if (matchesAny(input.value, item.answers)) {
+        score++;
+        input.classList.remove("incorrect");
+        input.classList.add("correct");
+        fb.className = "feedback-inline ok";
+        fb.textContent = "✓ Correct";
+      } else {
+        input.classList.remove("correct");
+        input.classList.add("incorrect");
+        fb.className = "feedback-inline err";
+        fb.textContent = `✗ Correct: ${item.answers[0]}`;
+      }
+    });
+
+    const badge = document.getElementById("part5-score");
+    badge.style.display = "inline-block";
+    badge.textContent = `Score: ${score} / ${part5Data.length}`;
+  }
+
+  function resetPart5() {
+    part5Data.forEach((_, idx) => {
+      const input = document.getElementById(`p5-in-${idx}`);
+      const fb = document.getElementById(`p5-fb-${idx}`);
+      input.value = "";
+      input.classList.remove("correct", "incorrect");
+      fb.style.display = "none";
+    });
+    document.getElementById("part5-score").style.display = "none";
+  }
+
+  /* =========================================================
+     PART 6 LOGIC
+     ========================================================= */
+
+  function checkPart6() {
+    let score = 0;
+
+    part6Data.forEach(item => {
+      const defEl = document.getElementById(`p6-def-${item.num}`);
+      const sentEl = document.getElementById(`p6-sent-${item.num}`);
+      const fb = document.getElementById(`p6-fb-${item.num}`);
+      const modelBox = document.getElementById(`p6-model-${item.num}`);
+
+      const defText = cleanText(defEl.value);
+      const sentText = cleanText(sentEl.value);
+
+      const hasDefKeywords = item.defKeywords.some(kw => defText.includes(kw)) && defText.length >= 15;
+      const hasTargetInSent = item.sentenceRegex.test(sentText);
+      const sentValid = hasTargetInSent && sentText.split(" ").length >= 5;
+
+      fb.style.display = "inline-block";
+      modelBox.style.display = "block";
+
+      if (hasDefKeywords && sentValid) {
+        score++;
+        defEl.classList.remove("incorrect");
+        defEl.classList.add("correct");
+        sentEl.classList.remove("incorrect");
+        sentEl.classList.add("correct");
+        fb.className = "feedback-inline ok";
+        fb.textContent = "✓ Well done — definition and sentence accepted.";
+      } else {
+        defEl.classList.remove("correct");
+        sentEl.classList.remove("correct");
+        defEl.classList.add("incorrect");
+        sentEl.classList.add("incorrect");
+        fb.className = "feedback-inline err";
+        fb.textContent = "✗ Incomplete or missing key concept / target expression. See reference answer below:";
+      }
+    });
+
+    const badge = document.getElementById("part6-score");
+    badge.style.display = "inline-block";
+    badge.textContent = `Score: ${score} / ${part6Data.length}`;
+  }
+
+  function resetPart6() {
+    part6Data.forEach(item => {
+      const defEl = document.getElementById(`p6-def-${item.num}`);
+      const sentEl = document.getElementById(`p6-sent-${item.num}`);
+      const fb = document.getElementById(`p6-fb-${item.num}`);
+      const modelBox = document.getElementById(`p6-model-${item.num}`);
+
+      defEl.value = "";
+      sentEl.value = "";
+      defEl.classList.remove("correct", "incorrect");
+      sentEl.classList.remove("correct", "incorrect");
+      fb.style.display = "none";
+      modelBox.style.display = "none";
+    });
+    document.getElementById("part6-score").style.display = "none";
+  }
+
+  // Initialize on page load
+  renderAll();
+</script>
+</body>
+</html>
